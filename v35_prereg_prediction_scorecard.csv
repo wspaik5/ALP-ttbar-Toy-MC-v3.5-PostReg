@@ -1,0 +1,15 @@
+ID,Tier,Description,Criterion,Status
+G0,Gate,Reproduction of the published v3.4 per-seed rows,,PASS
+G1,Gate,Structural checks of the combined and two-stage scans,,PASS
+G2,Gate,Ceiling criterion for the combined and two-stage optima,,PASS
+C1,Core,"Combined discriminator adds little to the full tag (M, x = 0)",mean[UL_full / UL_comb] - 1 < 0.01,CONFIRMED
+C2,Core,"A 5% stage-1 signal-loss budget removes most full fits (M, x = 0)",mean f_fit(eps* = 0.95) < 0.25,CONFIRMED
+C3,Core,"The two-stage scheme costs little sensitivity (M, x = 0)",mean[UL_2s(0.95) / UL_full] < 1.01,REFUTED
+C4,Core,"The two-stage scheme beats lambda_pos alone under the overlay (M, x = 200)",mean[UL_pos / UL_2s(0.95)] > 1,CONFIRMED
+S1,Secondary,"A 1% stage-1 signal-loss budget saves less than half the fits (M, x = 0)",mean f_fit(eps* = 0.99) > 0.5,CONFIRMED
+S2,Secondary,The cost proxy rises with the overlay (M),"mean[f_fit(0.95, x = 400) - f_fit(0.95, x = 0)] > 0",CONFIRMED
+S3,Secondary,"The two-stage sensitivity cost stays small under the overlay (M, x = 200)",mean[UL_2s(0.95) / UL_full] < 1.02,CONFIRMED
+S4,Secondary,Results at x = 200 hold without the ad hoc fit noise (M0),"M0, x = 200: mean g_comb < 0.01, mean[UL_2s(0.95)/UL_full] < 1.02, mean[UL_pos/UL_2s(0.95)] > 1",CONFIRMED
+D1,Diagnostic,The truth-based fit term leaves more room for the combined cut,mean[gain_comb^T(0) - gain_comb^M(0)] > 0,CONFIRMED
+D2,Diagnostic,"Combined gain stays small under the overlay (M, x = 200)",mean[UL_full / UL_comb] - 1 < 0.01,CONFIRMED
+OVERALL,,Overall verdict,,NOT SUPPORTED

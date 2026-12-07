@@ -1,0 +1,7 @@
+{
+ "per_seed_identical": true,
+ "scorecard_identical": true,
+ "json_identical_except_time": true,
+ "start_utc": "2026-12-06 18:08:14 UTC",
+ "runtime_s": 504.2
+}
